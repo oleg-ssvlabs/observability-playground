@@ -26,8 +26,6 @@ services:
       - "9090:9090"
     networks:
       - monitoring
-    depends_on:
-      - observability-playground
 
   mimir:
     image: grafana/mimir:latest
@@ -45,6 +43,29 @@ services:
       - "-config.file=/etc/mimir/mimir-config.yml"
     networks:
       - monitoring
+
+  loki:
+    image: grafana/loki:latest
+    container_name: loki
+    restart: always
+    ports:
+      - "3100:3100"
+    command: -config.file=/etc/loki/local-config.yaml
+    networks:
+      - monitoring
+
+  promtail:
+    image: grafana/promtail:latest
+    container_name: promtail
+    restart: always
+    volumes:
+      - ./logs.json:/var/log/logs.json:ro
+      - ./promtail/promtail-config.yml:/etc/promtail/config.yml
+    command: -config.file=/etc/promtail/config.yml
+    networks:
+      - monitoring
+    depends_on:
+      - loki
 
   grafana:
     image: grafana/grafana
@@ -65,16 +86,7 @@ services:
     depends_on:
       - prometheus
       - mimir
-
-  ### SERVICES
-  observability-playground:
-    container_name: observability-playground
-    restart: always
-    build:
-      dockerfile: ./build/Dockerfile
-      context: .. 
-    networks:
-      - monitoring
+      - loki
 
 volumes:
   prometheus_data:

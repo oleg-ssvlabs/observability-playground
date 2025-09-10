@@ -8,11 +8,11 @@ import (
 	"time"
 
 	"github.com/google/uuid"
+	"github.com/oleg-ssvlabs/observability-playground/internal/platform/lifecycle"
+	"github.com/oleg-ssvlabs/observability-playground/internal/platform/observability"
+	"github.com/oleg-ssvlabs/observability-playground/internal/processor"
+	"github.com/oleg-ssvlabs/observability-playground/internal/storage"
 	"github.com/prometheus/client_golang/prometheus/promhttp"
-	"github.com/ssvlabsinfra/observability-playground/internal/platform/lifecycle"
-	"github.com/ssvlabsinfra/observability-playground/internal/platform/observability"
-	"github.com/ssvlabsinfra/observability-playground/internal/processor"
-	"github.com/ssvlabsinfra/observability-playground/internal/storage"
 )
 
 const (
